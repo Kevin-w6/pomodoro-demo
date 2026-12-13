@@ -1,293 +1,139 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pomodoro Timer</title>
-  <style>
-    /* === 1. CSS: Style & Colors === */
-    :root {
-      --bg-color: #fff5f5;
-      --card-bg: #ffffff;
-      --accent-color: #d9534f;
-      --accent-hover: #c9302c;
-      --text-color: #333333;
-      --muted-text: #666666;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-color);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .card {
-      background-color: var(--card-bg);
-      width: 100%;
-      max-width: 420px;
-      border-radius: 20px;
-      padding: 32px 24px;
-      box-shadow: 0 10px 30px rgba(217, 83, 79, 0.12);
-      text-align: center;
-    }
-
-    h1 {
-      font-size: 1.6rem;
-      color: var(--accent-color);
-      margin-bottom: 20px;
-    }
-
-    .mode-tabs {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 24px;
-    }
-
-    .mode-btn {
-      flex: 1;
-      padding: 10px 12px;
-      border: 2px solid var(--accent-color);
-      background-color: transparent;
-      color: var(--accent-color);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .mode-btn.active {
-      background-color: var(--accent-color);
-      color: #ffffff;
-    }
-
-    .mode-btn:hover:not(.active) {
-      background-color: rgba(217, 83, 79, 0.08);
-    }
-
-    .timer-display {
-      font-size: 4.5rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      color: var(--text-color);
-      margin: 8px 0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .status-text {
-      font-size: 1rem;
-      color: var(--muted-text);
-      margin-bottom: 28px;
-      min-height: 1.5em;
-    }
-
-    .controls {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-    }
-
-    .ctrl-btn {
-      flex: 1;
-      padding: 12px 16px;
-      border: none;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.1s ease;
-    }
-
-    .ctrl-btn:active {
-      transform: scale(0.97);
-    }
-
-    .btn-primary {
-      background-color: var(--accent-color);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .btn-secondary {
-      background-color: #f1f1f1;
-      color: var(--text-color);
-    }
-
-    .btn-secondary:hover {
-      background-color: #e2e2e2;
-    }
-
-    .ctrl-btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    @media (max-width: 400px) {
-      .timer-display {
-        font-size: 3.6rem;
-      }
-      .card {
-        padding: 24px 16px;
-      }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>25:00 - 番茄鐘</title>
+<style>
+  :root{
+    --bg:#121418; --card:#1f2430; --card-border:#2d3446;
+    --text:#f9fafb; --muted:#9ca3af;
+    --accent:#ff6b6b; --accent-hover:#ff8787; --break:#4ade80;
+    --btn:#2d3446; --btn-hover:#3a435c;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif;padding:24px}
+  .card{width:100%;max-width:520px;background:var(--card);border:1px solid var(--card-border);border-radius:24px;padding:32px 28px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+  h1{margin:0 0 8px;font-size:32px}
+  .owner{display:inline-block;margin:6px 0 18px;padding:6px 14px;border-radius:999px;background:rgba(255,107,107,.15);color:#fecaca;font-weight:700;font-size:18px}
+  .subtitle{color:var(--muted);margin:0 0 20px;line-height:1.6}
+  .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+  button{border:0;cursor:pointer;border-radius:999px;padding:10px 18px;font-size:16px;font-weight:600;background:var(--btn);color:var(--text)}
+  button:hover{background:var(--btn-hover)}
+  button.active{background:var(--accent);color:#fff}
+  button.active.break{background:var(--break);color:#052e16}
+  .timer{font-size:84px;font-weight:800;letter-spacing:.04em;line-height:1;margin:22px 0 10px;font-variant-numeric:tabular-nums}
+  .status{color:var(--muted);min-height:24px;margin:0 0 18px}
+  .controls button{padding:12px 24px;font-size:17px}
+  .controls .primary{background:var(--accent);color:#fff}
+  .counter{margin-top:18px;color:var(--muted)}
+  footer{margin-top:24px;color:var(--muted);font-size:13px;line-height:1.6}
+  footer a{color:#93c5fd}
+</style>
 </head>
 <body>
-  <!-- === 2. HTML: Structure & Buttons === -->
   <main class="card">
-    <h1>Pomodoro Timer</h1>
-
-    <div class="mode-tabs">
-      <button id="focusBtn" class="mode-btn active" type="button">Focus (25 min)</button>
-      <button id="breakBtn" class="mode-btn" type="button">Short Break (5 min)</button>
+    <h1>🍅 番茄鐘</h1>
+    <!-- 姓氏與學號末三碼：王028，截圖時必須清楚看得到 -->
+    <div class="owner">王028 的專屬番茄鐘</div>
+    <p class="subtitle">一次專心做一件事，25 分鐘專注、5 分鐘休息。<br>做完四輪後，休息 15–30 分鐘。</p>
+    <div class="row">
+      <button id="mode255" class="active" type="button">25 / 5 模式</button>
+      <button id="mode5010" type="button">50 / 10 模式</button>
     </div>
-
-    <div id="timerDisplay" class="timer-display">25:00</div>
-    <p id="statusText" class="status-text">Time to focus!</p>
-
-    <div class="controls">
-      <button id="startBtn" class="ctrl-btn btn-primary" type="button">Start</button>
-      <button id="pauseBtn" class="ctrl-btn btn-secondary" type="button" disabled>Pause</button>
-      <button id="resetBtn" class="ctrl-btn btn-secondary" type="button">Reset</button>
+    <div class="row">
+      <button id="phaseFocus" class="active" type="button">專注</button>
+      <button id="phaseBreak" type="button">休息</button>
     </div>
+    <div class="timer" id="timer">25:00</div>
+    <p class="status" id="status">準備開始專注</p>
+    <div class="row controls">
+      <button id="startBtn" class="primary" type="button">開始</button>
+      <button id="pauseBtn" type="button">暫停</button>
+      <button id="resetBtn" type="button">重置</button>
+    </div>
+    <div class="counter">已完成番茄鐘：<span id="counter">0</span> 個</div>
+    <footer>
+      Forked from <a href="https://github.com/hollowmanx-coder/pomodoro-demo" target="_blank" rel="noopener">hollowmanx-coder/pomodoro-demo</a> (MIT License)<br>
+      改版：繁體中文介面、護眼深色模式、50/10 模式、完成計數器
+    </footer>
   </main>
-
-  <script>
-    // === 3. JS: Timer Settings & Logic ===
-    const FOCUS_MINUTES = 25;
-    const BREAK_MINUTES = 5;
-
-    let currentMode = "focus";
-    let remainingSeconds = FOCUS_MINUTES * 60;
-    let timerInterval = null;
-
-    const focusBtn = document.getElementById("focusBtn");
-    const breakBtn = document.getElementById("breakBtn");
-    const timerDisplay = document.getElementById("timerDisplay");
-    const statusText = document.getElementById("statusText");
-    const startBtn = document.getElementById("startBtn");
-    const pauseBtn = document.getElementById("pauseBtn");
-    const resetBtn = document.getElementById("resetBtn");
-
-    function formatTime(totalSeconds) {
-      const minutes = Math.floor(totalSeconds / 60);
-      const seconds = totalSeconds % 60;
-      return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
-    }
-
-    function updateDisplay() {
-      const formatted = formatTime(remainingSeconds);
-      timerDisplay.textContent = formatted;
-      document.title = `${formatted} - Pomodoro Timer`;
-    }
-
-    function playBeep() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const now = ctx.currentTime;
-
-        [0, 0.25].forEach((delay) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(880, now + delay);
-          gain.gain.setValueAtTime(0.18, now + delay);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.2);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now + delay);
-          osc.stop(now + delay + 0.2);
-        });
-      } catch (e) {
-        // Ignore audio errors if browser blocks autoplay
+<script>
+  const MODES = {
+    "25-5": { focus: 25, break: 5, label: "25 / 5" },
+    "50-10": { focus: 50, break: 10, label: "50 / 10" }
+  };
+  let currentMode = "25-5";
+  let currentPhase = "focus";
+  let remainingSeconds = MODES[currentMode].focus * 60;
+  let timerId = null;
+  let completed = 0;
+  const timerEl = document.getElementById("timer");
+  const statusEl = document.getElementById("status");
+  const counterEl = document.getElementById("counter");
+  const mode255Btn = document.getElementById("mode255");
+  const mode5010Btn = document.getElementById("mode5010");
+  const phaseFocusBtn = document.getElementById("phaseFocus");
+  const phaseBreakBtn = document.getElementById("phaseBreak");
+  function formatTime(t){
+    return String(Math.floor(t/60)).padStart(2,"0") + ":" + String(t%60).padStart(2,"0");
+  }
+  function render(){
+    const text = formatTime(remainingSeconds);
+    timerEl.textContent = text;
+    document.title = text + " - 番茄鐘";
+    mode255Btn.classList.toggle("active", currentMode === "25-5");
+    mode5010Btn.classList.toggle("active", currentMode === "50-10");
+    phaseFocusBtn.classList.toggle("active", currentPhase === "focus");
+    phaseBreakBtn.classList.toggle("active", currentPhase === "break");
+    phaseBreakBtn.classList.toggle("break", currentPhase === "break");
+    counterEl.textContent = completed;
+  }
+  function stopTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
+  function setPhase(phase){
+    stopTimer(); currentPhase = phase;
+    remainingSeconds = MODES[currentMode][phase] * 60;
+    statusEl.textContent = phase === "focus" ? "準備開始專注" : "準備休息一下";
+    render();
+  }
+  function setMode(mode){
+    currentMode = mode; setPhase(currentPhase);
+    statusEl.textContent = "已切換為 " + MODES[mode].label + " 模式，" + (currentPhase === "focus" ? "準備開始專注" : "準備休息一下");
+  }
+  function playSound(){
+    try{
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      [0,0.35,0.7].forEach(function(delay){
+        const osc = ctx.createOscillator(); const gain = ctx.createGain();
+        osc.frequency.value = 880; gain.gain.value = 0.08;
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(ctx.currentTime + delay); osc.stop(ctx.currentTime + delay + 0.25);
+      });
+    }catch(e){}
+  }
+  function tick(){
+    if(remainingSeconds > 0){
+      remainingSeconds--; render();
+      if(remainingSeconds === 0){
+        stopTimer(); playSound();
+        if(currentPhase === "focus"){ completed++; statusEl.textContent = "專注完成！休息一下吧 🎉"; }
+        else{ statusEl.textContent = "休息結束，準備下一輪專注 💪"; }
+        render();
       }
     }
-
-    function stopTimer() {
-      if (timerInterval !== null) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-      startBtn.disabled = false;
-      pauseBtn.disabled = true;
-    }
-
-    function switchMode(mode) {
-      stopTimer();
-      currentMode = mode;
-      if (mode === "focus") {
-        remainingSeconds = FOCUS_MINUTES * 60;
-        focusBtn.classList.add("active");
-        breakBtn.classList.remove("active");
-        statusText.textContent = "Time to focus!";
-      } else {
-        remainingSeconds = BREAK_MINUTES * 60;
-        breakBtn.classList.add("active");
-        focusBtn.classList.remove("active");
-        statusText.textContent = "Take a short break!";
-      }
-      updateDisplay();
-    }
-
-    function startTimer() {
-      if (timerInterval !== null) {
-        return; // Prevent duplicate intervals
-      }
-      if (remainingSeconds <= 0) {
-        remainingSeconds = (currentMode === "focus" ? FOCUS_MINUTES : BREAK_MINUTES) * 60;
-      }
-
-      startBtn.disabled = true;
-      pauseBtn.disabled = false;
-      statusText.textContent = currentMode === "focus" ? "Focusing..." : "Resting...";
-
-      timerInterval = setInterval(() => {
-        remainingSeconds -= 1;
-        updateDisplay();
-
-        if (remainingSeconds <= 0) {
-          stopTimer();
-          playBeep();
-          statusText.textContent =
-            currentMode === "focus"
-              ? "Focus session complete! Time for a break."
-              : "Break is over! Ready to focus?";
-        }
-      }, 1000);
-    }
-
-    function pauseTimer() {
-      stopTimer();
-      statusText.textContent = "Paused";
-    }
-
-    function resetTimer() {
-      switchMode(currentMode);
-    }
-
-    focusBtn.addEventListener("click", () => switchMode("focus"));
-    breakBtn.addEventListener("click", () => switchMode("break"));
-    startBtn.addEventListener("click", startTimer);
-    pauseBtn.addEventListener("click", pauseTimer);
-    resetBtn.addEventListener("click", resetTimer);
-
-    updateDisplay();
-  </script>
+  }
+  document.getElementById("startBtn").addEventListener("click", function(){
+    if(timerId) return;
+    statusEl.textContent = currentPhase === "focus" ? "專注中..." : "休息中...";
+    timerId = setInterval(tick, 1000);
+  });
+  document.getElementById("pauseBtn").addEventListener("click", function(){ stopTimer(); statusEl.textContent = "已暫停"; });
+  document.getElementById("resetBtn").addEventListener("click", function(){ setPhase(currentPhase); });
+  mode255Btn.addEventListener("click", function(){ setMode("25-5"); });
+  mode5010Btn.addEventListener("click", function(){ setMode("50-10"); });
+  phaseFocusBtn.addEventListener("click", function(){ setPhase("focus"); });
+  phaseBreakBtn.addEventListener("click", function(){ setPhase("break"); });
+  render();
+</script>
 </body>
 </html>
